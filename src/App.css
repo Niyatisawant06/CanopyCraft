@@ -1,0 +1,548 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: #7e91da;
+  color: #202333;
+}
+
+button{color:#202333;
+}
+ input, select, textarea {
+  
+  color :#202333; 
+  opacity: 1;
+}
+
+.topbar {
+  height: 75px;
+  padding: 0 5%;
+  background: #171721;
+  color: rgb(10, 10, 10);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar h1 {
+  font-size: 25px;
+}
+
+.topbar span {
+  color: #080808;
+  font-size: 14px;
+}
+
+.configurator {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  min-height: calc(100vh - 75px);
+  gap: 22px;
+  padding: 24px;
+  max-width: 1600px;
+  margin: auto;
+}
+
+.settings, .preview {
+  background: rgb(243, 247, 244);
+  border: 1px solid #f2f2f3;
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.settings {
+  height: fit-content;
+}
+
+.settings h2, .preview h2 {
+  margin: 5px 0;
+}
+
+.eyebrow {
+  color: #7952d4;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.muted {
+  color: #070708;
+  font-size: 13px;
+}
+
+.option {
+  border-top: 1px solid #eaeaf3;
+  padding: 20px 0;
+}
+
+.option h3 {
+  font-size: 14px;
+  margin: 0 0 14px;
+}
+
+.size-options {
+  display: grid;
+  gap: 9px;
+}
+
+.size-options button {
+  padding: 12px;
+  background: rgb(251, 246, 246);
+  border: 1px solid #dedee8;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.size-options button.selected {
+  border: 2px solid #7952d4;
+  background: #eeedef;
+  color: #6741bd;
+  font-weight: 700;
+}
+
+.color-options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.color {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  cursor: pointer;
+}
+
+.selected-color {
+  outline: 3px solid #7952d4;
+  outline-offset: 3px;
+}
+
+.upload-box {
+  display: block;
+  padding: 17px;
+  border: 1px dashed #d3d5ce;
+  border-radius: 9px;
+  text-align: center;
+  color: #7952d4;
+  cursor: pointer;
+}
+
+.upload-box input {
+  display: none;
+}
+
+.logo-preview {
+  display: block;
+  max-width: 120px;
+  max-height: 75px;
+  object-fit: contain;
+  margin-top: 12px;
+}
+
+.text-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dddde7;
+  border-radius: 8px;
+  background: rgb(240, 237, 241);
+}
+
+.price-box {
+  background: #f7f4ff;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.price-box p {
+  color: #010101;
+  margin: 0;
+}
+
+.price-box h2 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.price-box small {
+  color: #3d3333;
+}
+
+.cart-button {
+  width: 100%;
+  padding: 14px;
+  background: #7952d4;
+  color: rgb(234, 229, 229);
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+.cart-button:hover {
+  background: #6239bd;
+}
+
+.preview {
+  min-width: 0;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.live-badge {
+  color: #15965a;
+  font-size: 12px;
+  background: #e9f9f0;
+  padding: 8px 12px;
+  border-radius: 20px;
+}
+
+.tent-canvas {
+  height: 540px;
+  width: 100%;
+  background: #f8f8fb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.preview-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px;
+  color: #533352;
+  font-size: 12px;
+}
+
+.summary {
+  border-top: 1px solid #f2ebeb;
+  padding-top: 15px;
+}
+
+.summary p {
+  font-size: 13px;
+  color: #0e0e0e;
+}
+
+@media (max-width: 850px) {
+  .configurator {
+    width: 100%;
+    max-width: 1500px;
+    min-height: calc(100vh - 76px);
+    margin: 0 auto;
+    padding: 24px;
+    box-sizing: border-box;
+  
+    display: grid;
+    grid-template-columns: 370px minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .settings {
+    order: 2;
+  }
+
+  .preview {
+    order: 1;
+  }
+
+  .tent-canvas {
+    height: 380px;
+  }
+}
+
+@media (max-width: 850px) {
+  .configurator {
+    grid-template-columns: 1fr;
+  }
+
+  .settings {
+    order: 1;
+  }
+
+  .preview {
+    order: 2;
+  }
+
+  .tent-canvas {
+    height: 380px;
+  }
+}
+
+/* FULL SCREEN - EDGE TO EDGE */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.app {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Full-width header */
+.topbar {
+  width: 100%;
+  margin: 0;
+}
+
+/* Full-width main content */
+.configurator {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 76px);
+  margin: 0;
+  padding: 24px;
+  grid-template-columns: 360px minmax(0, 1fr);
+}
+
+/* Both panels use available height */
+.settings,
+.preview {
+  min-width: 0;
+  min-height: calc(100vh - 124px);
+}
+
+/* Independent scrolling in customizer */
+.settings {
+  overflow-y: auto;
+}
+
+/* Large 3D preview */
+.tent-canvas {
+  width: 100%;
+  height: 65vh;
+  min-height: 400px;
+}
+
+/* FIX INVISIBLE TEXT */
+
+/* Main page text */
+body,
+.app {
+  color: #202333;
+}
+
+/* Left panel heading */
+.settings h2 {
+  color: #202333 !important;
+}
+
+/* Right panel heading */
+.preview h2,
+.preview h3 {
+  color: #202333 !important;
+}
+
+/* Section headings */
+.option h3 {
+  color: #292938 !important;
+}
+
+/* Header text */
+.topbar span {
+  color: #ffffff !important;
+}
+
+/* Small descriptions */
+.muted {
+  color: #666666 !important;
+}
+
+/* Design summary */
+.summary,
+.summary p,
+.summary h3 {
+  color: #333333 !important;
+}
+
+/* Input text */
+.text-input {
+  color: #202333 !important;
+  background: #ffffff !important;
+}
+
+.text-input::placeholder {
+  color: #888888 !important;
+  opacity: 1;
+}
+.design-editor {
+  margin-top: 25px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+}
+
+.editor-canvas {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.editor-canvas canvas {
+  display: block;
+}
+.design-editor {
+  margin-top: 25px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.editor-canvas {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.editor-canvas canvas {
+  display: block;
+}
+.editor-canvas {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #f3f4f6;
+}
+
+.editor-canvas canvas {
+  display: block;
+  max-width: 100%;
+}
+.editor-canvas {
+  width: 600px;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-x: auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #f3f4f6;
+  
+}
+
+.editor-canvas canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* 2D DESIGN EDITOR */
+.design-editor {
+  width: 100%;
+  margin-top: 25px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.editor-canvas {
+  width: 100%;
+  max-width: 600px;
+  height: 400px;
+  margin: 20px auto;
+  overflow: hidden;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  background: #f3f4f6;
+}
+
+.editor-canvas .canvas-container {
+  margin: 0 auto;
+}
+
+.editor-canvas canvas {
+  display: block;
+}
+
+/* =================================
+   2D DESIGN EDITOR
+================================= */
+
+.design-editor {
+  width: 100%;
+  min-width: 0;
+  margin-top: 25px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.design-editor h3 {
+  color: #202333;
+  margin-bottom: 15px;
+}
+
+.design-editor .muted {
+  color: #666666 !important;
+  font-size: 13px;
+}
+
+/* Canvas outer container */
+.editor-canvas {
+  width: 100%;
+  max-width: 602px;
+  height: 402px;
+  margin: 20px auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  background: #f3f4f6;
+}
+
+/* Fabric.js canvas wrapper */
+.editor-canvas .canvas-container {
+  width: 600px !important;
+  height: 400px !important;
+  margin: 0 auto !important;
+}
+
+/* Actual canvas */
+.editor-canvas canvas {
+  display: block;
+}
+
+/* Responsive editor */
+@media (max-width: 650px) {
+  .editor-canvas {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .editor-canvas .canvas-container {
+    margin-left: 0 !important;
+  }
+}
